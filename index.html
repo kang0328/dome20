@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>植物养护日志</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌱 植物养护日志</h1>
+            <button id="addPlantBtn" class="btn btn-primary">+ 添加植物</button>
+        </header>
+
+        <div id="plantList" class="plant-grid"></div>
+    </div>
+
+    <div id="plantModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>添加植物</h2>
+            <form id="plantForm">
+                <div class="form-group">
+                    <label for="plantName">植物名称 *</label>
+                    <input type="text" id="plantName" required>
+                </div>
+                <div class="form-group">
+                    <label for="plantSpecies">种类</label>
+                    <input type="text" id="plantSpecies">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="waterInterval">浇水间隔（天）*</label>
+                        <input type="number" id="waterInterval" min="1" value="3" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fertilizeInterval">施肥间隔（天）*</label>
+                        <input type="number" id="fertilizeInterval" min="1" value="30" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">保存</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="logModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="logModalTitle">记录养护</h2>
+            <form id="logForm">
+                <input type="hidden" id="logPlantId">
+                <input type="hidden" id="logCareType">
+                <div class="form-group">
+                    <label for="logDate">日期</label>
+                    <input type="date" id="logDate">
+                </div>
+                <div class="form-group">
+                    <label for="logNotes">备注</label>
+                    <textarea id="logNotes" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">记录</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="historyModal" class="modal modal-large">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="historyTitle">养护历史</h2>
+            <div id="historyList" class="history-list"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
